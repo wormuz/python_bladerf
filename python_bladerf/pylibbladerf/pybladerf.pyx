@@ -4662,6 +4662,34 @@ cdef class PyBladerfDevice:
             result = cbladerf.bladerf_sync_rx(self.__bladerf_device, c_samples_ptr, c_num_samples, c_metadata_ptr, c_timeout_ms)
         self._complete_sync_rx(result, samples, num_samples)
 
+    def pybladerf_sync_rx_discard(self, num_samples, metadata: pybladerf_metadata | None = None, timeout_ms=0) -> None:
+        """Consume ``num_samples`` from the RX sync interface without copying them out.
+
+        Same accounting as ``pybladerf_sync_rx`` (META headers, timestamps,
+        epoch filter, overrun, ring advance) - only the copy into a caller
+        buffer is skipped. For draining the RX ring between captures: there is
+        no output block, so RX delivery revocation does not apply; RF events
+        are still dispatched as after any sync read.
+        """
+        cdef cbladerf.bladerf_metadata *c_metadata_ptr = NULL
+        cdef pybladerf_metadata metadata_link
+        if not isinstance(num_samples, int) or isinstance(num_samples, bool) or num_samples <= 0 or num_samples > 0xFFFFFFFF:
+            raise ValueError('pybladerf_sync_rx_discard(): num_samples must be a positive 32-bit int')
+        if not isinstance(timeout_ms, int) or isinstance(timeout_ms, bool) or timeout_ms < 0 or timeout_ms > 0xFFFFFFFF:
+            raise ValueError('pybladerf_sync_rx_discard(): timeout_ms must be a non-negative 32-bit int')
+        if isinstance(metadata, pybladerf_metadata):
+            metadata_link = metadata
+            c_metadata_ptr = <cbladerf.bladerf_metadata*> metadata_link.get_ptr()
+        else:
+            self.__check_metadata_required(0, 'pybladerf_sync_rx_discard')
+        cdef unsigned int c_num_samples = <unsigned int> num_samples
+        cdef unsigned int c_timeout_ms = <unsigned int> timeout_ms
+        cdef int result
+        with nogil:
+            result = cbladerf.bladerf_sync_rx_discard(self.__bladerf_device, c_num_samples, c_metadata_ptr, c_timeout_ms)
+        self.pybladerf_dispatch_rf_events(wait=(result == 0))
+        raise_error('pybladerf_sync_rx_discard()', result)
+
     def _complete_sync_rx(self, int result, samples, num_samples) -> None:
         """Decide whether a returned sync_rx block may reach the caller.
 

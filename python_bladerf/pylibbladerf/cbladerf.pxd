@@ -415,6 +415,8 @@ cdef extern from 'libbladeRF.h' nogil:
 
     int bladerf_sync_rx(bladerf *dev, void *samples, unsigned int num_samples, bladerf_metadata *metadata, unsigned int timeout_ms)
 
+    int bladerf_sync_rx_discard(bladerf *dev, unsigned int num_samples, bladerf_metadata *metadata, unsigned int timeout_ms)
+
     void *BLADERF_STREAM_NO_DATA
     void *BLADERF_STREAM_REUSE_BUFFER
 

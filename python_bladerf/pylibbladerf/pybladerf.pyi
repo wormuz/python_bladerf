@@ -1908,6 +1908,7 @@ class PyBladerfDevice:
         ...
 
     def pybladerf_sync_rx(self, samples: np.ndarray[Any, Any], num_samples: int, metadata: pybladerf_metadata | None = None, timeout_ms: int = 0) -> None:
+    def pybladerf_sync_rx_discard(self, num_samples: int, metadata: pybladerf_metadata | None = None, timeout_ms: int = 0) -> None: ...
         '''
         Receive IQ samples.
 
