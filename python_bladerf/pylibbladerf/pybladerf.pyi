@@ -120,6 +120,8 @@ PYBLADERF_RX_SWEEP_F_CERTIFIED: int
 '''Success, executed timestamp valid, PLL locked, LO read back, no readback mismatch'''
 PYBLADERF_RX_SWEEP_F_READBACK_VALID: int
 '''readback_frequency is the LO read back after the recall (FPGA >= 0.33.0 in HOST tuning mode); required for CERTIFIED'''
+PYBLADERF_RX_SWEEP_F_RESCHEDULED: int
+'''The FPGA moved the retune past the timestamp pybladerf_rx_sweep_schedule_earliest() returned (FPGA >= 0.37.0); scheduled_timestamp is the final one'''
 PYBLADERF_RX_SWEEP_QUEUE_DEPTH: int
 '''NIOS retune queue depth of an RX sweep session'''
 PYBLADERF_RF_EVT_RX_SWEEP_BEGIN: int
@@ -1774,6 +1776,7 @@ class PyBladerfDevice:
         Queue one RX retune of the session at the first timestamp the FPGA can meet that is not before not_before.
 
         Returns (sequence, scheduled_timestamp). A not_before in the past is accepted.
+        scheduled_timestamp is an estimate: the record carries the final one, later if its flags have PYBLADERF_RX_SWEEP_F_RESCHEDULED.
         Raises PYBLADERF_ERR_UNSUPPORTED on FPGA older than v0.37.0 and with the oversample feature.
         '''
         ...
