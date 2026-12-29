@@ -69,6 +69,10 @@ def test_session_calls_validate_before_native():
         device.pybladerf_rx_sweep_schedule(0, 1000, 100, None)
     with pytest.raises(ValueError):
         device.pybladerf_rx_sweep_schedule(0, 0, 100, pybladerf_quick_tune())
+    with pytest.raises(TypeError):
+        device.pybladerf_rx_sweep_schedule_earliest(0, 1000, 100, None)
+    with pytest.raises(ValueError):
+        device.pybladerf_rx_sweep_schedule_earliest(0, -1, 100, pybladerf_quick_tune())
     with pytest.raises(ValueError):
         device.pybladerf_rx_sweep_completions(0, 0)
     with pytest.raises(ValueError):

@@ -1769,6 +1769,15 @@ class PyBladerfDevice:
         '''Queue one RX retune of the session at timestamp; returns its record sequence.'''
         ...
 
+    def pybladerf_rx_sweep_schedule_earliest(self, channel: int, not_before: int, frequency: int, quick_tune: pybladerf_quick_tune) -> tuple[int, int]:
+        '''
+        Queue one RX retune of the session at the first timestamp the FPGA can meet that is not before not_before.
+
+        Returns (sequence, scheduled_timestamp). A not_before in the past is accepted.
+        Raises PYBLADERF_ERR_UNSUPPORTED on FPGA older than v0.37.0 and with the oversample feature.
+        '''
+        ...
+
     def pybladerf_rx_sweep_completions(self, channel: int, max_records: int = 256) -> list[dict]:
         '''
         Collect NIOS completion records and return sweep records, oldest first, as dicts with keys

@@ -4296,6 +4296,30 @@ cdef class PyBladerfDevice:
         raise_error('pybladerf_rx_sweep_schedule()', _ng_rc)
         return sequence
 
+    def pybladerf_rx_sweep_schedule_earliest(self, channel, not_before, frequency, quick_tune) -> tuple:
+        cdef int _ng_rc
+        cdef int _ng_a1
+        cdef uint64_t _ng_a2
+        cdef uint64_t _ng_a3
+        cdef pybladerf_quick_tune quick_tune_link
+        cdef const cbladerf.bladerf_quick_tune *_ng_a4
+        cdef uint32_t sequence = 0
+        cdef uint64_t scheduled_timestamp = 0
+        if not isinstance(quick_tune, pybladerf_quick_tune):
+            raise TypeError('quick_tune must be a pybladerf_quick_tune')
+        quick_tune_link = quick_tune
+        channel = _validate_channel(channel)
+        not_before = self.__validate_uint64(not_before, 'not_before')
+        frequency = self.__validate_uint64(frequency, 'frequency', True)
+        _ng_a1 = channel
+        _ng_a2 = not_before
+        _ng_a3 = frequency
+        _ng_a4 = quick_tune_link.get_ptr()
+        with nogil:
+            _ng_rc = cbladerf.bladerf_rx_sweep_schedule_earliest(self.__bladerf_device, _ng_a1, _ng_a2, _ng_a3, _ng_a4, &sequence, &scheduled_timestamp)
+        raise_error('pybladerf_rx_sweep_schedule_earliest()', _ng_rc)
+        return sequence, scheduled_timestamp
+
     def pybladerf_rx_sweep_completions(self, channel, max_records=256) -> list:
         cdef int _ng_rc
         cdef int _ng_a1

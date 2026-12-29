@@ -362,6 +362,8 @@ cdef extern from 'libbladeRF.h' nogil:
 
     int bladerf_rx_sweep_schedule(bladerf *dev, int ch, uint64_t timestamp, uint64_t frequency, const bladerf_quick_tune *quick_tune, uint32_t *sequence)
 
+    int bladerf_rx_sweep_schedule_earliest(bladerf *dev, int ch, uint64_t not_before, uint64_t frequency, const bladerf_quick_tune *quick_tune, uint32_t *sequence, uint64_t *scheduled_timestamp)
+
     int bladerf_rx_sweep_completions(bladerf *dev, int ch, bladerf_rx_sweep_record *records, unsigned int max_records, unsigned int *count)
 
     int bladerf_rx_sweep_end(bladerf *dev, int ch)
