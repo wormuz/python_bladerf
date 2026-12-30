@@ -6063,6 +6063,22 @@ cdef class PyBladerfDevice:
             'recovery': diag.recovery,
         }
 
+    def pybladerf_get_nios_uart_drops(self) -> int:
+        '''Control requests the FPGA dropped since the device was opened,
+        because a stop bit was damaged between the FX3 and the FPGA.
+
+        The number the library last read: no exchange with the FPGA. Raises
+        PYBLADERF_ERR_UNSUPPORTED when the FPGA image has no such counter
+        (the number is unknown, not 0).
+        '''
+        cdef int _ng_rc
+        cdef uint32_t count = 0
+        with nogil:
+            _ng_rc = cbladerf.bladerf_get_nios_uart_drops(self.__bladerf_device, &count)
+        result = _ng_rc
+        raise_error('pybladerf_get_nios_uart_drops()', result)
+        return count
+
     # ---- new function ---- #
     def pybladerf_enable_tx_block_complete_callback(self) -> None:
         global global_callbacks

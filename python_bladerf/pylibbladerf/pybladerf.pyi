@@ -2272,6 +2272,11 @@ class PyBladerfDevice:
         Queries both the RFIC and the RF switch and passes back a pybladerf_rf_switch_config stucture.
         '''
 
+    def pybladerf_get_nios_uart_drops(self) -> int:
+        '''Control requests the FPGA dropped since the device was opened, because of a damaged stop bit; no exchange with the FPGA.
+        Raises PYBLADERF_ERR_UNSUPPORTED when the FPGA image has no such counter (the number is unknown, not 0)'''
+        ...
+
     # ---- new function ---- #
     def pybladerf_enable_tx_block_complete_callback(self) -> None:
         '''

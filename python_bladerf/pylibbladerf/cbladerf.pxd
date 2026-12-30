@@ -999,4 +999,6 @@ cdef extern from 'bladeRF2.h' nogil:
 
     int bladerf_get_nios_i2c_diag(bladerf *dev, bladerf_nios_i2c_diag *diag)
 
+    int bladerf_get_nios_uart_drops(bladerf *dev, uint32_t *count)
+
     int bladerf_get_fpga_image_path(bladerf *dev, char *path, size_t len)
